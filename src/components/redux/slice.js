@@ -8,16 +8,7 @@ export const fetchUsers = createAsyncThunk(
   },
   
 )
-export const fetchDeleteUsers = createAsyncThunk(
-    'users/DeleteUsers',
-    async (id) => {
-        const res = await fetch('https://jsonplaceholder.typicode.com/users/${id}', {
-            method: 'DELETE'
 
-     } )
-     return id
-    }
-)
 
 const todoSlice = createSlice({
   name: 'users',
@@ -40,9 +31,7 @@ const todoSlice = createSlice({
         state.loading = false
         state.error = action.error.message
       })
-      .addCase(fetchDeleteUsers.fulfilled, (state, action ) => {
-        state.users = state.users.filter(user => user.id !== action.payload)
-      })
+      
   }
 })
 
